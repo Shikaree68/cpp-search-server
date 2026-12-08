@@ -13,6 +13,7 @@
 #include <iterator>
 #include <execution>
 #include <deque>
+#include <thread>
 
 #include "document.h"
 #include "string_processing.h"
