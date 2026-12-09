@@ -41,6 +41,15 @@ jobs:
           $CXX -std=c++17 -O2 -pthread *.cpp -o search-server -ltbb
           ./search-server
 
+      - name: Build and run demo
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          $CXX -std=c++17 -O2 -pthread \
+            ../examples/search_demo.cpp search_server.cpp document.cpp string_processing.cpp \
+            -o search-demo
+          ./search-demo
+
   sanitizers:
     name: ASan + UBSan
     runs-on: ubuntu-latest

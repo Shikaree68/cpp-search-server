@@ -47,6 +47,41 @@ for (const Document& doc : server.FindTopDocuments("кот -пёс")) {
 }
 ```
 
+## Демо
+
+`examples/search_demo.cpp` добавляет документы, выполняет запросы с
+минус-словами, фильтрами по статусу и рейтингу, показывает
+`MatchDocument`, параллельный поиск и удаление документа.
+
+```bash
+g++ -std=c++17 -O2 -pthread -Isearch-server \
+    examples/search_demo.cpp \
+    search-server/search_server.cpp \
+    search-server/document.cpp \
+    search-server/string_processing.cpp \
+    -o search-demo
+./search-demo
+```
+
+Фрагмент вывода:
+
+```text
+Documents in the index: 5
+
+Query: кот -пёс (1)
+  id=2 relevance=0.111572 rating=5
+Query: кот пёс (3)
+  id=1 relevance=0.569717 rating=4
+  id=3 relevance=0.569717 rating=3
+  id=2 relevance=0.111572 rating=5
+Query: кот, only BANNED (1)
+  id=5 relevance=0.111572 rating=5
+
+MatchDocument(2, "кот -пёс"): status=ACTUAL, words=кот
+Parallel search returned 3 document(s)
+After RemoveDocument(5), index size: 4
+```
+
 ## Структура
 
 - `search_server.*` — ядро поиска и ранжирование.
@@ -63,7 +98,8 @@ A C++17 search server: documents with statuses, stop words, minus words,
 TF-IDF ranking, request queue, pagination, duplicate removal and parallel
 search via `std::execution::par` with a concurrent map. Build with
 `cd search-server && g++ -std=c++17 -O2 *.cpp -o search-server` (add `-ltbb` if
-your libstdc++ needs it for parallel algorithms).
+your libstdc++ needs it for parallel algorithms). Run `examples/search_demo.cpp`
+for an end-to-end demo; the build command is in the Russian part above.
 
 ## Лицензия
 
