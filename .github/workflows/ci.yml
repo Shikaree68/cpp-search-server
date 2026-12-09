@@ -47,7 +47,7 @@ jobs:
         run: |
           $CXX -std=c++17 -O2 -pthread -I. \
             ../examples/search_demo.cpp search_server.cpp document.cpp string_processing.cpp \
-            -o search-demo
+            -o search-demo -ltbb
           ./search-demo
 
   sanitizers:

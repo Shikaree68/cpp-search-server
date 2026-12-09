@@ -59,7 +59,7 @@ g++ -std=c++17 -O2 -pthread -Isearch-server \
     search-server/search_server.cpp \
     search-server/document.cpp \
     search-server/string_processing.cpp \
-    -o search-demo
+    -o search-demo -ltbb
 ./search-demo
 ```
 
