@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ${{ matrix.cxx }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cxx: [g++, clang++]
+    defaults:
+      run:
+        working-directory: search-server
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install dependencies
+        working-directory: .
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libtbb-dev
+
+      - name: Build and run benchmark
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          $CXX -std=c++17 -O2 -pthread *.cpp -o search-server -ltbb
+          ./search-server
+
+  sanitizers:
+    name: ASan + UBSan
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: search-server
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install dependencies
+        working-directory: .
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libtbb-dev
+
+      - name: Build and run benchmark
+        run: |
+          g++ -std=c++17 -g -O1 -pthread -fno-omit-frame-pointer \
+            -fsanitize=address,undefined *.cpp -o search-server -ltbb
+          ./search-server

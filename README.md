@@ -2,6 +2,7 @@
 
 # cpp-search-server
 
+[![CI](https://github.com/Shikaree68/cpp-search-server/actions/workflows/ci.yml/badge.svg)](https://github.com/Shikaree68/cpp-search-server/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 Поисковый сервер на C++17: хранит документы, разбирает запросы на слова,
